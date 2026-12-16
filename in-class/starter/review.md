@@ -9,7 +9,7 @@
 | Lệnh đã chạy | Kết quả thực tế |
 |---|---|
 | `npm test` | 11/11 (tests 11, pass 11, fail 0) |
-| `npm run check` | Không đạt: test 11/11 pass nhưng kiểm tên báo 4 chỗ sai (hai tên tệp, một đường dẫn route, một tên hàm xử lý) |
+| `npm run check` | Không đạt (mã thoát 1): test 11/11 pass nhưng `node scripts/check_names.js` báo `Kiểm tên: 4 chỗ sai.` (hai tên tệp, một đường dẫn route, một tên hàm xử lý) |
 
 ## Chỗ sai quy ước
 

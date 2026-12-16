@@ -1,31 +1,34 @@
-# File quy ước cho agent device-api
+# Quy ước dự án device-api
 
 ## Lệnh
 
-- `npm start`: chạy API server tại cổng 3000
-- `npm test`: chạy tất cả test
-- `npm run check`: chạy test và kiểm tên theo quy ước nhóm
-- `git log --oneline`: xem lịch sử 2 commit của Nam
-- `git status --short`: kiểm tra trạng thái thay đổi trong repo
+- `npm run check`: chạy toàn bộ test và kiểm quy ước đặt tên
+- `npm test`: chạy các tệp test trong `test/*.test.js`
+- `node scripts/check_names.js`: kiểm riêng quy ước tên tệp, route và hàm xử lý
+- `npm start`: chạy API tại cổng `3000` (xem thử `GET /devices`)
 
 ## Cấu trúc thư mục
 
-- `src/lib/text.js`: hàm chuẩn hóa mã thiết bị (normalizeCode, compareCode, sameName)
-- `src/lib/reply.js`: hàm trả kết quả và lỗi cho route
-- `src/routes/devices.js`: route xử lý yêu cầu thiết bị
-- `data/devices.json`: dữ liệu 7 thiết bị đang mượn của nhóm
+- `src/server.js`: khởi tạo server `http`, khai báo bảng `routes` và `createServer`
+- `src/routes/devices.js`: các hàm xử lý route cho `/devices`
+- `src/store/device_store.js`: `readDevices`, `writeDevices` đọc/ghi dữ liệu thiết bị
+- `src/lib/text.js`: `normalizeCode`, `compareCode`, `sameName` xử lý mã và tên
+- `src/lib/reply.js`: `reply`, `replyError`, `readBody` xử lý JSON yêu cầu và phản hồi
+- `data/devices.json`: sổ mượn thiết bị thật của nhóm (7 thiết bị)
+- `scripts/check_names.js`: script kiểm tra tên tệp, đường dẫn route và hàm xử lý
+- `test/start_server.js`: `startServer` chép dữ liệu ra thư mục tạm để chạy test
 
 ## Quy ước code
 
-- Tên tệp: chữ thường, nối bằng dấu gạch dưới, ví dụ: `device_store.js`, `devices.test.js`
-- Đường dẫn route: chữ thường, nối bằng dấu gạch ngang, bắt đầu bằng `/`, ví dụ: `/devices/:code/borrow`
-- Tên hàm xử lý route: bắt đầu bằng `on`, ví dụ: `onListDevices`, `onGetDevice`
-- Sử dụng hàm có sẵn `normalizeCode` và `compareCode` để chuẩn hóa và so sánh mã thiết bị
-- Không viết hàm mới để chuẩn hóa mã (repo đã có `normalizeCode` phục vụ cho mục đích này)
+- Tên tệp mã nguồn và test: chữ thường, nối bằng dấu gạch dưới, ví dụ `device_store.js`, `devices.test.js`
+- Đường dẫn route: chữ thường, nối bằng dấu gạch ngang, bắt đầu bằng `/`, ví dụ `/devices/:code/borrow`
+- Hàm xử lý route: đặt tên `on` + việc (ví dụ `onListDevices`), khai báo trong bảng `routes` ở `src/server.js`
+- Xử lý mã và tên: dùng `normalizeCode` (chuẩn hóa mã), `compareCode` (xếp mã, `LT-2` trước `LT-10`), `sameName` trong `src/lib/text.js`, không viết lại hàm mới
+- Phản hồi JSON: gọi `reply` (`{ "ok": true, "data": ... }`) và `replyError` (`{ "ok": false, "code", "message" }`) trong `src/lib/reply.js`
 
 ## Không được làm
 
-- Không sửa `data/devices.json` (sổ mượn thật của nhóm)
-- Không cài thêm gói npm (dùng chỉ node:http và dữ liệu trong JSON)
-- Không commit thay Nam (hai commit 60851ea và 671b810 là của Nam)
-- Không sửa `scripts/check_names.js` để test qua (luật chung của nhóm sửa tên file/code theo quy định)
+- Không sửa `data/devices.json` hoặc để code ghi vào tệp này khi chạy thử (đây là sổ mượn thật của nhóm; test đã chép ra thư mục tạm)
+- Không sửa `scripts/check_names.js` để lách lỗi kiểm tên (luật chung của nhóm: sai tên thì sửa tên trong mã)
+- Không cài thêm gói npm ngoài (dự án dùng Node thuần `node:http` và tệp JSON)
+- Không tự ý `git commit` thay cho người giao việc (Nam đọc diff rồi mới tự commit)
